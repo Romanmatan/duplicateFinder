@@ -137,7 +137,7 @@ int main(int argc, char *argv[])
         }
     }
 
-    QTemporaryDir tempDir;
+    QTemporaryDir tempDir(QDir::currentPath() + "/df_test_XXXXXX");
     if (!tempDir.isValid()) {
         log("ERROR: Could not create temporary directory");
         return 1;

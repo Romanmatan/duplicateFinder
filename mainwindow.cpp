@@ -615,8 +615,12 @@ void MainWindow::onScanFinished()
     saveResultsToJson();
     m_loadLastBtn->setVisible(true);
 
-    QMessageBox::information(this, tr("Search Finished"),
-        tr("Search finished! Found %1 duplicate groups.").arg(m_allDuplicateGroups.size()));
+    // Blocking dialogs crash on the offscreen platform (headless tests/CI),
+    // so only show the completion notification on a real display.
+    if (QGuiApplication::platformName() != QLatin1String("offscreen")) {
+        QMessageBox::information(this, tr("Search Finished"),
+            tr("Search finished! Found %1 duplicate groups.").arg(m_allDuplicateGroups.size()));
+    }
 }
 
 void MainWindow::onScanCancelled()
@@ -652,7 +656,9 @@ void MainWindow::onScanError(const QString &error)
     m_pauseBtn->setEnabled(false);
     m_returnBtn->setEnabled(true);
 
-    QMessageBox::critical(this, tr("Scan Error"), error);
+    if (QGuiApplication::platformName() != QLatin1String("offscreen")) {
+        QMessageBox::critical(this, tr("Scan Error"), error);
+    }
 }
 
 void MainWindow::onPauseSearch()

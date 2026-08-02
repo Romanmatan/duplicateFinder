@@ -32,6 +32,12 @@ stderr.txt
 stdout.txt
 test_output.txt
 
+# Test temp directories (created in the working directory by the tests)
+df_test_*
+
+# CTest output
+Testing/
+
 # OS noise
 Thumbs.db
 Desktop.ini
