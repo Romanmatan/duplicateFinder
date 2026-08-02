@@ -1,0 +1,38 @@
+# Build directories
+build/
+install/
+
+# Generated files
+moc_*.cpp
+*.qm
+
+# IDE / editor configuration
+.vscode/
+.clangd
+*.pro
+*.pro.user
+*.user
+
+# Machine-specific build helper scripts
+configure_cmake.bat
+configure_release.bat
+deploy.bat
+mingw-toolchain.cmake
+fill_translations.ps1
+
+# Documentation and notes (kept out of the repository, see README)
+BUILD_FIXES.md
+duplicate_finder.txt
+issue_resolving.txt
+ошибки.txt
+Новый текстовый документ.txt
+
+# Logs and test output
+stderr.txt
+stdout.txt
+test_output.txt
+
+# OS noise
+Thumbs.db
+Desktop.ini
+.DS_Store

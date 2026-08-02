@@ -1,0 +1,13 @@
+[requires]
+qt/5.15.19
+
+[generators]
+CMakeToolchain
+CMakeDeps
+
+[layout]
+cmake_layout
+
+[options]
+qt/5.15.19:qttools=True
+qt/5.15.19:qttranslations=True
