@@ -36,3 +36,31 @@ jobs:
 
       - name: Run tests
         run: ctest --test-dir build -C Release --output-on-failure
+
+  almalinux:
+    name: Build and test (almalinux:9)
+    runs-on: ubuntu-latest
+    container: almalinux:9
+    env:
+      # Run GUI tests headless
+      QT_QPA_PLATFORM: offscreen
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          dnf install -y --setopt=install_weak_deps=False \
+            git gcc-c++ make cmake \
+            qt5-qtbase-devel qt5-qttools-devel \
+            fontconfig libglvnd-glx
+
+      - name: Configure CMake
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: Run tests
+        run: ctest --test-dir build -C Release --output-on-failure

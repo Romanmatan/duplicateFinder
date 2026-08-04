@@ -60,7 +60,9 @@ absolute paths are hardcoded in the build files.
 
 ## Building on Linux
 
-1. Install dependencies (Debian/Ubuntu):
+### Debian / Ubuntu
+
+1. Install dependencies:
 
    ```
    sudo apt update
@@ -87,6 +89,34 @@ absolute paths are hardcoded in the build files.
    ```
    ./build/DuplicateFinder
    ```
+
+### AlmaLinux / RHEL 9
+
+1. Install dependencies (no EPEL required):
+
+   ```
+   sudo dnf install -y cmake gcc-c++ make qt5-qtbase-devel qt5-qttools-devel fontconfig libglvnd-glx
+   ```
+
+2. Configure:
+
+   ```
+   cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+   ```
+
+3. Build:
+
+   ```
+   cmake --build build -j$(nproc)
+   ```
+
+4. Run:
+
+   ```
+   ./build/DuplicateFinder
+   ```
+
+   Note: this uses the distribution's Qt 5 (5.15.x).
 
 ## Running the tests
 
@@ -123,5 +153,6 @@ folder:
 ## CI
 
 Continuous Integration runs on GitHub Actions (see
-`.github/workflows/ci.yml`). It builds and tests the project on both
-`ubuntu-latest` and `windows-latest` with Qt 5.15.2.
+`.github/workflows/ci.yml`). It builds and tests the project on
+`ubuntu-latest` and `windows-latest` with Qt 5.15.2, and on an
+`almalinux:9` container with the distribution's Qt 5.15.x.
