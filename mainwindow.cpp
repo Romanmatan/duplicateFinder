@@ -144,7 +144,7 @@ void MainWindow::setupPage1()
 
     m_refreshBtn = new QPushButton(tr("Refresh Drives"), this);
     m_browseBtn = new QPushButton(tr("Add Directory"), this);
-    m_removeBtn = new QPushButton(tr("Remove Directory"), this);
+    m_removeBtn = new QPushButton(tr("Remove from list"), this);
     m_clearDirsBtn = new QPushButton(tr("Clear"), this);
     m_lastSelectedBtn = new QPushButton(tr("Last Selected"), this);
     m_lastSelectedBtn->setVisible(false);

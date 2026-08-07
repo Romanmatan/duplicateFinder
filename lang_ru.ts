@@ -66,8 +66,8 @@
     </message>
     <message>
         <location filename="mainwindow.cpp" line="147"/>
-        <source>Remove Directory</source>
-        <translation>Удалить папку</translation>
+        <source>Remove from list</source>
+        <translation>Удалить из списка</translation>
     </message>
     <message>
         <location filename="mainwindow.cpp" line="148"/>

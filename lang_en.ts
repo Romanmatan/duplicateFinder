@@ -66,7 +66,7 @@
     </message>
     <message>
         <location filename="mainwindow.cpp" line="147"/>
-        <source>Remove Directory</source>
+        <source>Remove from list</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
